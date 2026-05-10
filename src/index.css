@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 80 14% 97%;
+    --foreground: 24 8% 17%;
+    --card: 0 0% 100%;
+    --card-foreground: 24 8% 17%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 8% 17%;
+    --primary: 106 21% 33%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 36 17% 90%;
+    --secondary-foreground: 24 8% 17%;
+    --muted: 36 17% 90%;
+    --muted-foreground: 24 5% 41%;
+    --accent: 36 17% 90%;
+    --accent-foreground: 24 8% 17%;
+    --destructive: 16 54% 47%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 36 14% 82%;
+    --input: 36 14% 82%;
+    --ring: 106 21% 33%;
+    --radius: 0.625rem;
+    --sidebar-background: 36 17% 90%;
+    --sidebar-foreground: 24 8% 17%;
+    --sidebar-primary: 106 21% 33%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 36 17% 85%;
+    --sidebar-accent-foreground: 24 8% 17%;
+    --sidebar-border: 36 14% 82%;
+    --sidebar-ring: 106 21% 33%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-[#F7F9F6] text-[#2D2926] antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'DM Sans', sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-dm {
+    font-family: 'DM Sans', sans-serif;
+  }
+  .font-inter {
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOut {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pulse-skeleton {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-slide-in {
+  animation: slideIn 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-out {
+  animation: slideOut 200ms ease-in forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 200ms ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-skeleton {
+  animation: pulse-skeleton 2s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin 1s linear infinite;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D9D4CC;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A69C8A;
+}
